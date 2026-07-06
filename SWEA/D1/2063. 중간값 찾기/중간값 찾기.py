@@ -1,12 +1,20 @@
-"""
-[난이도 하] SW 비전공 필수 > 중간값 찾기(D1)
+# include <iostream>
+# include <vector>
+# include <algorithm>
 
-"""
+int main() {
+	int N;
+	std::cin >> N;
 
-N = int(input())
-data = list(map(int, input().split()))
-data.sort()
+	std::vector<int> data(N);
+	for (int i = 0; i < N; i++) {
+		std::cin >> data[i];
+	}
+	
+	sort(data.begin(), data.end());
 
-idx = N//2
+	std::cout<<data[N/2];
 
-print(data[idx])
+	return 0;
+
+}
