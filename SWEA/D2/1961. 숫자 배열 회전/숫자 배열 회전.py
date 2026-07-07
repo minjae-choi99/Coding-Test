@@ -1,41 +1,28 @@
-/*
-[난이도 중] SW 전공 필수 > 숫자 배열 회전(D2)
-*/
+"""
+1961. 숫자 배열 회전
+직접 해보면 출력되는 순서가
+3
+1 2 3
+4 5 6
+7 8 9
+"""
 
-# include <iostream>
-# include <vector>
-# include <algorithm>
+T = int(input())
+# 여러개의 테스트 케이스가 주어지므로, 각각을 처리합니다.
+for tc in range(1, T+1):
 
-using namespace std;
+    N = int(input()) # N x N 행렬
+    data = [list(map(str, input().split())) for _ in range(N)]
 
-int main() {
-	int T; // T : Test Case 개수
-	int N;
-	std::cin >> T;
-
-	for (int tc = 0; tc < T; tc++) {
-		cin >> N;
-		vector<vector<string>> data(N, vector<string>(N));
-
-		for (int i = 0; i < N; i++) {
-			for (int j = 0; j < N; j++) {
-				cin >> data[i][j];
-			}
-		}
-
-		string result1 = ""; string result2 = ""; string result3 = "";
-		cout << "#" << tc+1 << endl;
-		for (int i = 0; i < N; i++) {
-			for (int j = 0; j < N; j++) {
-				result1 += data[N - j - 1][i];
-				result2 += data[N - i - 1][N - j - 1];
-				result3 += data[j][N - i - 1];
-			}
-			cout << result1 << " " << result2 << " " << result3 << endl;
-			result1 = ""; result2 = ""; result3 = "";
-		}
-	}
-
-	return 0;
-
-}
+    # 정답 행렬
+    # result = [[0 for _ in range(N)] for _ in range(N)]
+    result1 = ""; result2 = ""; result3 = ""
+    # 90' 회전
+    print(f'#{tc}')
+    for i in range(N): # 바뀌지 않는 값(j 입장에서) <- 즉, 이건 행, 열 인덱스를 얘기하는 것이 아니야!
+        for j in range(N): # 바뀌는 값(점점 증가하는 값)
+            result1 += data[N-j-1][i]
+            result2 += data[N-i-1][N-j-1]
+            result3 += data[j][N-i-1]
+        print(result1, result2, result3)
+        result1 = ""; result2 = ""; result3 = ""
